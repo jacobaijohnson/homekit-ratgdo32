@@ -1,3 +1,9 @@
 /target
 /.embuild
 /sdkconfig
+/.flash
+/.label-venv
+/dist
+__pycache__/
+setup-private.json
+apple-home-setup.svg

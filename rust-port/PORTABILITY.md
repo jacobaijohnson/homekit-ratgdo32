@@ -1,0 +1,10 @@
+# Native HomeKit path
+
+The production controller is intended to remain standalone, with Rust application logic and native Apple Home over Ethernet. A QR code by itself does not implement HomeKit.
+
+- [hap-rs](https://github.com/ewilken/hap-rs) is a Rust accessory-side implementation and supplies a garage-door service. The inspected upstream snapshot (acf45bdb00e23c81b67b3d5116c113335dc83f16) selects a host IP via get_if_addrs, uses a desktop mDNS responder, and its default configuration accepts a known example PIN. It does not publish a setup hash in that snapshot. Do not compile default credentials or use a desktop address guess on the ESP32-S3. It is a candidate for a reviewed port, not a reviewed production dependency.
+- To retain full Rust at application/protocol level, prove the candidate's ESP32-S3 transport/discovery and resource use, replace general host interface scanning with the owned W5500 interface, and verify encrypted persistent storage and setup hash against tested QR/manual commissioning. Pin all dependencies, review crypto dependency health and protocol handling, test malformed/unauthenticated traffic on the device without outputs, and test release firmware with current Apple Home on the same LAN. Do not improvise encryption or authentication to work around a porting blocker.
+- [Espressif ESP HomeKit SDK](https://github.com/espressif/esp-homekit-sdk) has a documented native Ethernet transport on ESP-IDF and supports ESP32-S3. If the Rust HAP port fails its gates, discuss using that established C protocol layer through a narrow binding with Rust device and safety logic, rather than silently changing the full-Rust goal. Neither path constitutes MFi certification or guarantees security without validation.
+- Keep the QR tooling and bench simulation separate from live provisioning: the SVG only works after the actual device is commissioned with matching secrets. Bench tools must not share access to production signing keys.
+
+This branch intentionally cannot drive the garage door.

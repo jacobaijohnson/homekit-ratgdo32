@@ -36,3 +36,12 @@ To make a one-file factory image after a successful target build, export a **mer
 Add native HomeKit Accessory Protocol over Ethernet, with an isolated simulated door state and no physical actuator output. Verify pairing, local discovery and retained pairings across reboots. Evaluate [hap-rs](https://github.com/ewilken/hap-rs) on the ESP-IDF target before committing to it: its desktop networking dependencies (interface enumeration and mDNS in particular) may need a platform adapter. Use the official [homekit-ratgdo32](https://github.com/ratgdo/homekit-ratgdo32) behavior as reference, preserve upstream attribution, and leave the status page read-only.
 
 Later, map the actual position harness and safe relay interface. Do not connect or enable unattended movement until the existing Safe-T-Beams and all applicable warning and safety requirements have been verified. Unknown or contradictory sensor states must not trigger a door pulse.
+
+## Project guides
+
+- [Bench flash on Linux/macOS/Windows, UniFi and recovery](OPERATIONS.md)
+- [Security threat model and verification gates](SECURITY.md)
+- [Native HomeKit/Rust port requirements](PORTABILITY.md)
+- [Private printable setup label utility](tools/SETUP-LABEL.md)
+
+The Rust safety and recovery modules are tested models, not connected to live hardware. The QR utility prepares a label, not a commissioned device.

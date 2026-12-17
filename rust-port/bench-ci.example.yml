@@ -1,0 +1,47 @@
+name: Waveshare Rust bench build
+on:
+  push:
+    branches: [rust-poe-bench]
+    paths: ['rust-port/**', '.github/workflows/rust-poe-bench.yml']
+permissions:
+  contents: read
+jobs:
+  bench:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: rust-port
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Install build prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes build-essential cmake libclang-dev libudev-dev ninja-build pkg-config python3-venv
+          rustup toolchain install 1.100.1 --profile minimal
+      - name: Host regression tests
+        run: cargo +1.100.1 test --locked
+      - name: Install pinned host build tools
+        run: |
+          cargo +1.100.1 install --locked espup --version 0.19.0
+          cargo +1.100.1 install --locked ldproxy --version 0.3.4
+          cargo +1.100.1 install --locked cargo-espflash --version 4.7.0
+      - name: Install Espressif Rust
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          espup install --targets esp32s3 --toolchain-version 1.100.0.0 --export-file "$RUNNER_TEMP/esp-env.sh"
+      - name: Cross-compile and package unsigned bench image
+        run: |
+          source "$RUNNER_TEMP/esp-env.sh"
+          mkdir -p dist
+          cargo +esp espflash save-image --locked --release --target xtensa-esp32s3-espidf -Z build-std=std,panic_abort --chip esp32s3 --flash-size 16mb --merge --skip-padding dist/garage-poe-bench-esp32s3.bin
+          ( cd dist; sha256sum garage-poe-bench-esp32s3.bin > SHA256SUMS.txt )
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: unsigned-garage-poe-bench-esp32s3
+          path: rust-port/dist/*
+          if-no-files-found: error
