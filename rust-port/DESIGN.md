@@ -2,6 +2,12 @@
 
 Target: Waveshare ESP32-S3-POE-ETH-M and Genie 7055D. The Rust firmware is a standalone application, not a runtime extension or port of the full ratgdo firmware. The fork preserves upstream history only. No cameras, Wi-Fi, cloud service, Home Assistant, Homebridge, or browser motion controls.
 
+## Supported installation only
+
+This project is for **one Waveshare ESP32-S3-POE-ETH-M (SKU 34884) controlling one Genie 7055D sectional garage door** at a time, with the existing **Seco-Larm SM-226L-3Q** as the closed-position contact if verified and a separately verified fully-open position input for full control. No other board, opener, or wiring combination is supported or claimed to be compatible.
+
+It will expose **one native garage-door accessory paired to one Apple Home at a time**. Family members and hubs in that same Home can use it through Apple's normal sharing. Moving it to a different Apple Home requires deliberately unpairing or locally resetting the pairing first; a power cycle does not reset the pairing. This is not a multi-door bridge or general ratgdo replacement.
+
 ## Installation experience
 
 1. Flash an image to the new Waveshare over USB-C at the bench. Provision a unique, randomly generated, valid eight-digit HomeKit setup code and matching four-character setup ID. Use a cryptographically secure random source, not the MAC address or a shared default. An initial host provisioning utility can generate the code and print the matching HomeKit QR payload on a printable label, along with the manual digits.
