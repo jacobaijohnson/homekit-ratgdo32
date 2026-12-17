@@ -1,6 +1,7 @@
 //! Host-testable pure logic; bench binary does not wire these models to an actuator.
 pub mod recovery;
 pub mod safety;
+pub mod service_button;
 
 #[cfg(test)]
 mod outage_tests {
