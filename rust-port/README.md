@@ -2,6 +2,12 @@
 
 Rust firmware for the **Waveshare ESP32-S3-POE-ETH-M**. This first revision is for **network bring-up only**. It starts the onboard W5500 without starting Wi-Fi, acquires an IPv4 address from DHCP, and serves a read-only status page at that DHCP address. The USB serial log prints the URL. There is no relay output and no HomeKit pairing in this revision. Leave the garage opener and existing ratgdo connected as they are.
 
+## Supported installation only
+
+This project is for **one Waveshare ESP32-S3-POE-ETH-M (SKU 34884) controlling one Genie 7055D sectional garage door** at a time, with the existing **Seco-Larm SM-226L-3Q** as the closed-position contact if verified and a separately verified fully-open position input for full control. No other board, opener, or wiring combination is supported or claimed to be compatible.
+
+It will expose **one native garage-door accessory paired to one Apple Home at a time**. Family members and hubs in that same Home can use it through Apple's normal sharing. Moving it to a different Apple Home requires deliberately unpairing or locally resetting the pairing first; a power cycle does not reset the pairing. This is not a multi-door bridge or general ratgdo replacement.
+
 ## W5500 pin assignments
 
 | W5500 | GPIO |
