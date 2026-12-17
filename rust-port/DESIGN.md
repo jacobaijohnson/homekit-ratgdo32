@@ -23,6 +23,17 @@ It will expose **one native garage-door accessory paired to one Apple Home at a 
 - Read inputs through appropriate isolated/protected interfaces; do not connect a powered opener or sensor line to an ESP32 input. Both inactive after boot means unknown/between endpoints; both active means fault. Neither may cause a toggle. Do not infer endpoints from time alone or repeatedly pulse on an uncertain result.
 - Leave relay output unimplemented in the pairing bench. For a live installation, require deterministic expected direction, de-energized defaults through reset/fault, intact entrapment protection, and verified audible/visual warning and local-control cancellation for unattended closing. Confirm these against [16 CFR 1211.14](https://www.govinfo.gov/content/pkg/CFR-2024-title16-vol2/xhtml/CFR-2024-title16-vol2-sec1211-14.html); a software delay alone is not enough.
 
+## Header and relay map (planned, not enabled in bench firmware)
+
+| From | Destination | Notes |
+|---|---|---|
+| Seco-Larm SM-226L-3Q closed contact | Protected dry-contact input channel, 3.3 V logic output to Waveshare GPIO15 | At the isolated, disconnected sensor, use COM and the throw that has continuity with the door fully shut. On the factory leads these are normally black (COM) and green (NO); cap the unused red separately. Verify with a meter before making up the harness; do not infer extension-cable colors. Never connect a powered alarm loop to the header. |
+| Independent fully-open dry contact (if present) | Second protected dry-contact input channel, 3.3 V logic output to GPIO16 | The unused throw of the closed-end switch is not this input. Leave unpopulated if there is no measured open position. |
+| Waveshare GPIO17 | 3.3 V-compatible, default-off relay driver input | Relay supply and logic reference depend on the exact isolated module. A GPIO must not power a relay coil. |
+| Genie wall-button terminals 3 and 4 | Relay dry contacts COM and NO, one wire per contact | Connect in parallel with the factory wall console, not to Waveshare power or ground. Leave the factory safety beams and their wiring unchanged. |
+
+Source pinout: [Waveshare board header](https://docs.waveshare.com/ESP32-S3-ETH#pinout-definition). Source model: [Genie 7055D](https://www.geniecompany.com/garage-door-opener-/model-7055d). Disconnect opener AC and battery backup before changing low-voltage terminal wiring. Keep the relay disconnected from the opener until the bench firmware, interlocks and safety requirements are verified. Locking/keyed connections with separate sensor, logic and opener-side connectors are preferable to loose jumper leads in a permanent installation.
+
 ## Milestones
 
 1. Ethernet and read-only status: ESP32-S3 cross-build and board test (code in this branch; hardware still unverified).
