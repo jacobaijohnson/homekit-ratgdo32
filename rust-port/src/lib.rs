@@ -1,4 +1,5 @@
 //! Host-testable pure logic; bench binary does not wire these models to an actuator.
+pub mod homekit_model;
 pub mod recovery;
 pub mod safety;
 pub mod service_button;
